@@ -129,6 +129,13 @@ body{font-family:Arial,Helvetica,sans-serif;background:var(--bg-primary);color:v
 
 .hero-cta-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp .8s .4s ease both}
 
+/* Ancoragem de preço abaixo dos botões do Hero */
+.hero-price-anchor{margin-top:18px;font-size:.88rem;color:var(--text-secondary);animation:fadeInUp .8s .48s ease both}
+.hero-price-anchor strong{color:var(--accent-light)}
+
+/* Preço riscado reutilizável em textos corridos */
+.price-strike{color:var(--danger);text-decoration:line-through;opacity:.9}
+
 .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gradient-hero);color:#0A0A0A;text-decoration:none;padding:15px 34px;border-radius:50px;font-weight:700;font-size:1rem;transition:all .3s;box-shadow:0 6px 28px var(--accent-glow);position:relative;overflow:hidden}
 .btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2) 0%,transparent 50%);opacity:0;transition:opacity .3s}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px var(--accent-glow)}
@@ -254,13 +261,20 @@ section{position:relative;z-index:1;padding:90px 0}
 
 /* ============================================================
    PRICING (Seção de preço)
-   Assinatura única de R$97/mês dando acesso às DUAS ferramentas:
-   FotoSaaS (vendas/entrega) + Axis AI (criação visual).
+   CONDIÇÃO ESPECIAL PARA ALUNOS DO DIEGO:
+   Assinatura única de R$197/mês por R$97/mês dando acesso às
+   DUAS ferramentas: FotoSaaS (vendas/entrega) + Axis AI (criação).
    ============================================================ */
 .pricing{background:var(--bg-secondary)}
 .pricing-card{max-width:520px;margin:0 auto;background:var(--bg-card);border:2px solid var(--border-accent);border-radius:var(--radius-lg);padding:44px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow-glow)}
 .pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-hero)}
-.pricing-badge{display:inline-block;padding:5px 16px;background:rgba(212,168,67,.08);border:1px solid var(--border-accent);border-radius:50px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:22px}
+/* Container de badges do card de preço com quebra limpa em telas pequenas */
+.pricing-badges{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pricing-badge{display:inline-block;padding:5px 16px;background:rgba(212,168,67,.08);border:1px solid var(--border-accent);border-radius:50px;font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px}
+/* Badge verde destacando o desconto exclusivo para alunos do Diego */
+.pricing-discount-badge{display:inline-block;padding:5px 16px;background:rgba(0,200,100,.08);border:1px solid rgba(0,200,100,.2);border-radius:50px;font-size:.78rem;font-weight:700;color:#4ADE80}
+/* Preço regular riscado (R$197/mês) como âncora visual de valor */
+.pricing-old{display:block;font-size:1.1rem;color:var(--text-muted);text-decoration:line-through;margin-bottom:4px}
 
 .pricing-amount{font-weight:900;margin-bottom:6px}
 .pricing-amount .currency{font-size:1.4rem;vertical-align:super}
@@ -345,7 +359,7 @@ section{position:relative;z-index:1;padding:90px 0}
   .premiacoes-grid{grid-template-columns:1fr}
   .proof-stats{grid-template-columns:1fr}
   .axis-intro{padding:24px}
-  .btn-primary{padding:16px 28px;font-size:1rem;width:100%;justify-content:center}
+  .btn-primary{padding:15px 18px;font-size:.9rem;width:100%;justify-content:center;text-align:center}
   .btn-secondary{padding:14px 24px;width:100%;justify-content:center}
   .pricing-cta{padding:18px;font-size:1.05rem}
   .hero h1{font-size:1.8rem;letter-spacing:-.5px}
@@ -379,19 +393,20 @@ section{position:relative;z-index:1;padding:90px 0}
 
 <!-- ============================================================
      NAVEGAÇÃO FIXA
-     Logo agora reflete o ecossistema: FotoSaaS + Axis AI.
+     Logo reflete o ecossistema: FotoSaaS + Axis AI.
+     Checkout abre em nova aba com a condição especial de R$97/mês.
      ============================================================ -->
 <nav class="nav" id="nav">
   <div class="container nav-inner">
     <div class="nav-logo">Foto<span>SaaS</span><span class="plus">+</span>Axis<span> AI</span></div>
-    <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="nav-cta">Assinar por R$97/mês →</a>
+    <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="nav-cta">Assinar por R$97/mês →</a>
   </div>
 </nav>
 
 <!-- ============================================================
      HERO SECTION
      Big idea: duas ferramentas (vender mais + criar mais rápido)
-     em uma única assinatura.
+     em uma única assinatura — de R$197/mês por R$97/mês para alunos do Diego.
      ============================================================ -->
 <section class="hero">
   <div class="hero-grid"></div>
@@ -399,7 +414,7 @@ section{position:relative;z-index:1;padding:90px 0}
 
     <div class="hero-badge">
       <span class="dot"></span>
-      FotoSaaS + Axis AI — 2 ferramentas, 1 assinatura
+      FotoSaaS + Axis AI — Condição especial para alunos do Diego
     </div>
 
     <h1>
@@ -410,13 +425,18 @@ section{position:relative;z-index:1;padding:90px 0}
     <p class="sub">
       FotoSaaS cuida da venda: prévias com marca d'água, PIX direto na conta e order bump automático.
       Axis AI cuida da criação: influenciadores virtuais, cenários, ensaios infantis, edição e muito mais.
-      Tudo em uma assinatura só.
+      Tudo em uma assinatura só — de <s class="price-strike">R$197/mês</s> por <strong style="color:var(--accent-light)">R$97/mês para alunos do Diego</strong>.
     </p>
 
     <div class="hero-cta-group">
-      <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="btn-primary">Quero o ecossistema por R$97/mês →</a>
+      <!-- CONDIÇÃO ESPECIAL ALUNOS DO DIEGO: De R$197/mês por R$97/mês -->
+      <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="btn-primary">Quero o ecossistema por R$97/mês →</a>
       <a href="#funcionalidades" class="btn-secondary">↓ Ver o que está incluso</a>
     </div>
+
+    <p class="hero-price-anchor">
+      De <s class="price-strike">R$197/mês</s> por <strong>R$97/mês</strong> · Economize R$100/mês como aluno do Diego
+    </p>
 
     <div class="hero-bullets">
       <div class="hero-bullet"><div class="hero-bullet-dot"></div>Sistema de vendas com prévias e order bump</div>
@@ -462,15 +482,15 @@ section{position:relative;z-index:1;padding:90px 0}
 
     <div class="agitation-box reveal">
       <h3>Por que o Ecossistema FotoSaaS + Axis AI é a escolha mais inteligente:</h3>
-      <p>Em vez de pagar uma ferramenta pra criar as fotos e outra pra vender, você assina <strong style="color:var(--accent)">um único lugar com tudo isso por R$97/mês</strong>. O FotoSaaS entrega o sistema de vendas com prévias, marca d'água e PIX direto na conta. O Axis AI entrega 11 ferramentas de criação — de influenciadores virtuais a ensaios infantis e edição profissional. Menos ferramenta, mais resultado.</p>
+      <p>Em vez de pagar uma ferramenta pra criar as fotos e outra pra vender, você assina <strong style="color:var(--accent)">um único lugar com tudo isso — de <s class="price-strike">R$197/mês</s> por R$97/mês para alunos do Diego</strong>. O FotoSaaS entrega o sistema de vendas com prévias, marca d'água e PIX direto na conta. O Axis AI entrega 11 ferramentas de criação — de influenciadores virtuais a ensaios infantis e edição profissional. Menos ferramenta, mais resultado.</p>
     </div>
   </div>
 </section>
 
 <div class="cta-break">
   <div class="container">
-    <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="btn-primary">Assinar agora por R$97/mês →</a>
-    <p>FotoSaaS + Axis AI · Acesso completo às duas ferramentas</p>
+    <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="btn-primary">Assinar agora por R$97/mês →</a>
+    <p>De R$197/mês por R$97/mês para alunos do Diego · FotoSaaS + Axis AI</p>
   </div>
 </div>
 
@@ -529,8 +549,8 @@ section{position:relative;z-index:1;padding:90px 0}
 
 <div class="cta-break">
   <div class="container">
-    <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="btn-primary">Quero o ecossistema completo →</a>
-    <p>Sistema de vendas FotoSaaS + 11 ferramentas Axis AI · R$97/mês</p>
+    <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="btn-primary">Quero o ecossistema completo →</a>
+    <p>FotoSaaS + 11 ferramentas Axis AI · De R$197/mês por R$97/mês para alunos do Diego</p>
   </div>
 </div>
 
@@ -549,7 +569,7 @@ section{position:relative;z-index:1;padding:90px 0}
     </div>
 
     <div class="axis-intro reveal">
-      <p><strong>O Axis AI é o motor de criação do ecossistema.</strong> Enquanto o FotoSaaS cuida da venda e entrega, o Axis AI entrega as ferramentas para você produzir — de influenciadores virtuais ultra-realistas a ensaios infantis completos, passando por edição, upscale e criativos para anúncios. Tudo incluso na mesma assinatura de R$97/mês.</p>
+      <p><strong>O Axis AI é o motor de criação do ecossistema.</strong> Enquanto o FotoSaaS cuida da venda e entrega, o Axis AI entrega as ferramentas para você produzir — de influenciadores virtuais ultra-realistas a ensaios infantis completos, passando por edição, upscale e criativos para anúncios. Tudo incluso na mesma assinatura — de <s class="price-strike">R$197/mês</s> por <strong>R$97/mês para alunos do Diego</strong>.</p>
     </div>
 
     <div class="axis-grid">
@@ -650,7 +670,7 @@ section{position:relative;z-index:1;padding:90px 0}
         <tr>
           <th>Recurso</th>
           <th>Contratar separado</th>
-          <th class="winner-col">FotoSaaS + Axis AI (R$97/mês)</th>
+          <th class="winner-col">FotoSaaS + Axis AI (R$97/mês*)</th>
         </tr>
       </thead>
       <tbody>
@@ -660,16 +680,17 @@ section{position:relative;z-index:1;padding:90px 0}
         <tr><td class="comp-label">Edição e upscale profissional</td><td><span class="cross">✕</span> Outra assinatura</td><td><span class="check">✓</span> Axis IA Editor</td></tr>
         <tr><td class="comp-label">Criativos para anúncios</td><td><span class="cross">✕</span> Outra ferramenta</td><td><span class="check">✓</span> ADS IA Estúdio</td></tr>
         <tr><td class="comp-label">PIX direto + marca d'água</td><td><span class="cross">✕</span> Não tem</td><td><span class="check">✓</span> Direto na sua conta, sem taxas</td></tr>
-        <tr><td class="comp-label">Logins e cobranças</td><td><span class="cross">✕</span> Vários, espalhados</td><td><span class="check">✓</span> Um só, R$97/mês</td></tr>
+        <tr><td class="comp-label">Logins e cobranças</td><td><span class="cross">✕</span> Vários, espalhados</td><td><span class="check">✓</span> Um só — de R$197/mês por R$97/mês*</td></tr>
       </tbody>
     </table>
+    <p class="reveal" style="color:var(--text-muted);font-size:.78rem;margin-top:12px;text-align:center">* Condição especial para alunos do Diego. Preço regular: R$197/mês.</p>
   </div>
 </section>
 
 <div class="cta-break">
   <div class="container">
-    <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="btn-primary">Assinar o ecossistema por R$97/mês →</a>
-    <p>Duas ferramentas, uma cobrança, zero complicação.</p>
+    <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="btn-primary">Assinar o ecossistema por R$97/mês →</a>
+    <p>De R$197/mês por R$97/mês para alunos do Diego · Duas ferramentas, uma cobrança.</p>
   </div>
 </div>
 
@@ -853,24 +874,33 @@ section{position:relative;z-index:1;padding:90px 0}
 
 <!-- ============================================================
      PRICING — SEÇÃO DE PREÇO
-     Assinatura única de R$97/mês com acesso às duas ferramentas.
-     A lista de features é dividida em dois grupos visuais:
-     FotoSaaS (vendas/entrega) e Axis AI (criação).
+     CONDIÇÃO ESPECIAL PARA ALUNOS DO DIEGO:
+     - Preço original (R$197/mês) exibido riscado como âncora de valor
+     - Badge verde "Desconto para alunos do Diego"
+     - Preço final: R$97/mês com acesso às duas ferramentas
      ============================================================ -->
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="reveal" style="text-align:center">
       <div class="section-label" style="justify-content:center">Assinatura</div>
-      <h2 class="section-title">FotoSaaS + Axis AI.<br><span class="text-gradient">Tudo por R$97/mês.</span></h2>
+      <h2 class="section-title">FotoSaaS + Axis AI.<br><span class="text-gradient">De R$197/mês por R$97/mês para alunos do Diego.</span></h2>
       <p class="section-sub" style="margin:0 auto 44px;text-align:center">Uma assinatura, duas ferramentas, zero taxa por transação.</p>
     </div>
     <div class="pricing-card reveal">
-      <div class="pricing-badge">Plano único · Ecossistema completo</div>
+      <!-- Badges de plano e desconto exclusivo para alunos do Diego -->
+      <div class="pricing-badges">
+        <span class="pricing-badge">Plano único · Ecossistema completo</span>
+        <span class="pricing-discount-badge">🎓 Desconto para alunos do Diego</span>
+      </div>
 
+      <!-- Preço regular riscado como âncora visual -->
+      <span class="pricing-old">De R$197/mês</span>
+
+      <!-- Preço final com condição especial -->
       <div class="pricing-amount">
         <span class="currency">R$</span><span class="value">97</span><span class="period">/mês</span>
       </div>
-      <p class="pricing-subtitle">Acesso completo às duas ferramentas, sem taxa extra</p>
+      <p class="pricing-subtitle">Economize R$100/mês · Acesso completo às duas ferramentas, sem taxa extra</p>
 
       <ul class="pricing-features">
         <li class="pricing-group-label">FotoSaaS — vendas e entrega</li>
@@ -892,8 +922,8 @@ section{position:relative;z-index:1;padding:90px 0}
         <li><span class="pf-check">✓</span> Axis IA Estúdio Digital (ensaios completos)</li>
       </ul>
 
-      <!-- id="main-cta" para rastreamento de conversão -->
-      <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="pricing-cta" id="main-cta">Assinar agora por R$97/mês →</a>
+      <!-- id="main-cta" para rastreamento de conversão (abre em nova aba) -->
+      <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="pricing-cta" id="main-cta">Assinar agora por R$97/mês →</a>
     </div>
   </div>
 </section>
@@ -921,12 +951,12 @@ section{position:relative;z-index:1;padding:90px 0}
 
       <div class="faq-item reveal">
         <button class="faq-question"><span>Preciso pagar separado pelo Axis AI?</span><span class="faq-icon">+</span></button>
-        <div class="faq-answer"><div class="faq-answer-inner">Não. As 11 ferramentas do Axis AI estão inclusas na mesma assinatura de R$97/mês do FotoSaaS. É um único pagamento para acessar as duas plataformas.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Não. As 11 ferramentas do Axis AI estão inclusas na mesma assinatura do ecossistema — de R$197/mês por R$97/mês na condição especial para alunos do Diego. É um único pagamento para acessar as duas plataformas.</div></div>
       </div>
 
       <div class="faq-item reveal">
         <button class="faq-question"><span>O PIX cai direto na minha conta?</span><span class="faq-icon">+</span></button>
-        <div class="faq-answer"><div class="faq-answer-inner">Sim. Não somos gateway de pagamento. O PIX vai 100% direto para a conta que você cadastrar, sem nenhuma taxa por transação. A assinatura cobra apenas a mensalidade fixa de R$97.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Sim. Não somos gateway de pagamento. O PIX vai 100% direto para a conta que você cadastrar, sem nenhuma taxa por transação. A assinatura cobra apenas a mensalidade fixa de R$97/mês para alunos do Diego (preço regular: R$197/mês).</div></div>
       </div>
 
       <div class="faq-item reveal">
@@ -950,8 +980,8 @@ section{position:relative;z-index:1;padding:90px 0}
   <div class="container">
     <div class="reveal">
       <h2>Quem cria <span class="text-gradient">e</span> vende no mesmo lugar<br>produz mais e perde menos tempo.</h2>
-      <p>FotoSaaS pra vender. Axis AI pra criar. Uma assinatura só, R$97/mês.</p>
-      <a href="https://pay.kiwify.com.br/H5K2XmN?afid=VIVOMDXM" class="btn-primary" style="display:inline-flex">Quero o ecossistema completo →</a>
+      <p>FotoSaaS pra vender. Axis AI pra criar. Condição especial para alunos do Diego: de <s class="price-strike">R$197/mês</s> por <strong style="color:var(--accent-light)">R$97/mês</strong>.</p>
+      <a href="https://pay.kiwify.com.br/sH8Td50?afid=7IVonC1w" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex">Quero o ecossistema por R$97/mês →</a>
     </div>
   </div>
 </section>
@@ -965,17 +995,6 @@ section{position:relative;z-index:1;padding:90px 0}
     </p>
 
     <p>© 2026 FotoSaaS + Axis AI. Todos os direitos reservados.</p>
-
-    <p style="margin-top:6px">
-      Página criada por
-      <a
-        href="https://siteprofissional.pro"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        siteprofissional.pro
-      </a>
-    </p>
   </div>
 </footer>
 

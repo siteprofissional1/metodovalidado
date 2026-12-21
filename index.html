@@ -1155,68 +1155,6 @@
     }
 
     /* ============================================================
-       PROVAS REAIS — VÍDEOS E PRINTS DE ALUNOS
-       ============================================================ */
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-
-    .video-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .video-embed {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      background: #000;
-      width: 100%;
-    }
-
-    .video-embed iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .video-meta {
-      padding: 16px;
-    }
-
-    .video-meta h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .video-meta p {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .prints-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .prints-grid img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-    }
-
-    /* ============================================================
        TREINAMENTOS DE PARCEIROS (VICTOR — SEPARAÇÃO TRANSPARENTE)
        ============================================================ */
     .partners-grid {
@@ -1393,12 +1331,7 @@
       }
 
       .catalog-grid,
-      .videos-grid,
       .partners-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .prints-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -1436,7 +1369,6 @@
 
       .catalog-grid,
       .info-courses-grid,
-      .videos-grid,
       .partners-grid {
         grid-template-columns: 1fr;
       }
@@ -1486,7 +1418,6 @@
           <li><a href="#pvia22h">PVIA22H</a></li>
           <li><a href="#solucoes">Cursos</a></li>
           <li><a href="#fotos-ia">Fotos IA</a></li>
-          <li><a href="#resultados">Resultados</a></li>
           <li><a href="#parceiros">Parceiros</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -1955,62 +1886,10 @@
     </section>
 
     <!-- ============================================================
-         7. RESULTADOS E DEPOIMENTOS REAIS DE ALUNOS
-         ============================================================ -->
-    <section class="band" id="resultados">
-      <div class="container">
-        <div class="section-eyebrow">Provas Reais</div>
-        <h2 class="section-title">Depoimentos e resultados de alunos do método</h2>
-        <p class="section-intro">
-          Relatos em vídeo e capturas de alunos que aplicaram o método Primeira Venda com IA em 22h criado por Diego Ferreira Gaioto.
-        </p>
-
-        <div class="videos-grid">
-          <article class="video-card">
-            <div class="video-embed">
-              <iframe src="https://www.youtube-nocookie.com/embed/gWBlWsoIwe8" title="Depoimento Gustavo — Primeira Venda com IA em 22h" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div class="video-meta">
-              <h3>Gustavo (Aluno)</h3>
-              <p>Recuperou o investimento e lucrou já no segundo dia.</p>
-            </div>
-          </article>
-
-          <article class="video-card">
-            <div class="video-embed">
-              <iframe src="https://www.youtube-nocookie.com/embed/naBGbLtO6Nc" title="Depoimento João Santos — Diego Ferreira Gaioto" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div class="video-meta">
-              <h3>João Santos (Aluno)</h3>
-              <p>Investiu R$ 60 em anúncios e teve retorno de R$ 370.</p>
-            </div>
-          </article>
-
-          <article class="video-card">
-            <div class="video-embed">
-              <iframe src="https://www.youtube-nocookie.com/embed/lZM8tSM47xQ" title="Depoimento Ralph — Primeira Venda com IA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            <div class="video-meta">
-              <h3>Ralph (Aluno)</h3>
-              <p>Pagou o treinamento em menos de 3 dias aplicando o passo a passo.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="prints-grid">
-          <img src="assets/images/depoimento-aulas-LYfjTxdP.webp" alt="Depoimento de aluno sobre as aulas do método Primeira Venda com IA" width="300" height="220" loading="lazy">
-          <img src="assets/images/depoimento-cliente-CFzTDd7g.webp" alt="Depoimento sobre vendas de Fotos com IA para clientes" width="300" height="220" loading="lazy">
-          <img src="assets/images/depoimento-jessica-CVZ2-CHp.webp" alt="Relato de Jéssica aplicando o método de Diego Ferreira Gaioto" width="300" height="220" loading="lazy">
-          <img src="assets/images/depoimento-jose-DfuIixy1.webp" alt="Relato de José sobre resultados com Inteligência Artificial" width="300" height="220" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         8. INDICAÇÕES DE TREINAMENTOS DE PARCEIROS (AUTORIA DO VICTOR)
+         7. INDICAÇÕES DE TREINAMENTOS DE PARCEIROS (AUTORIA DO VICTOR)
          Separação transparente: não são treinamentos do Diego.
          ============================================================ -->
-    <section class="band band-alt" id="parceiros">
+    <section class="band" id="parceiros">
       <div class="container">
         <div class="section-eyebrow gold">Indicações de Parceiros</div>
         <h2 class="section-title">Treinamentos complementares feitos por parceiros</h2>
@@ -2051,9 +1930,9 @@
     </section>
 
     <!-- ============================================================
-         9. PERGUNTAS FREQUENTES (FAQ PARA SEO + GEO)
+         8. PERGUNTAS FREQUENTES (FAQ PARA SEO + GEO)
          ============================================================ -->
-    <section class="band" id="faq">
+    <section class="band band-alt" id="faq">
       <div class="container">
         <div class="section-eyebrow">Perguntas Frequentes</div>
         <h2 class="section-title">Dúvidas sobre Diego Ferreira Gaioto e suas soluções com IA</h2>

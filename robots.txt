@@ -1,0 +1,40 @@
+# robots.txt — metodovalidado.pro
+# Permite rastreamento por mecanismos de busca tradicionais e crawlers de IA (GEO).
+
+User-agent: *
+Allow: /
+Disallow: /documentation/
+Disallow: /README.md
+
+# Crawlers de busca e citação em IA (ChatGPT, Perplexity, Claude, Gemini, Apple)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Referências estruturadas para mecanismos de busca e LLMs:
+# https://metodovalidado.pro/llms.txt
+# https://metodovalidado.pro/llms-full.txt
+Sitemap: https://metodovalidado.pro/sitemap.xml
